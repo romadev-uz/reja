@@ -1,35 +1,30 @@
 console.log("Web Serverni boshlash");
 
-const express = require("express"); // call
-const app = express(); // bind to another variable
+const express = require("express");
+const app = express();
 const http = require("http");
 
 // 1: Kirish code
-app.use(express.static(`public`)); // Har qanday kelayotgan requestlar uchun public folder ichiga yo'naltiradi
-app.use(express.json()); // Kirib kelayotgan datani Json formatidan Object formatiga o'girib beradi
-app.use(express.urlencoded({ extended: true })); // Formdan request kelganda server o'ziga oladi agar true bo'lsa bo'lmasa neglet qiladi
+app.use(express.static(`public`));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // 2: Session code
-
 // 3: Views code
 app.set("views", "views");
 app.set("view engine", "ejs");
 
 // 4: Routing code
+app.post("/create-item", (req, res) => {
+  console.log(req);
+  res.json({ test: "success" });
+});
+//    post - ma'lumotni o'zi bilan olib kelib databasega yozadi
 
 app.get("/", (req, res) => {
-  res.end(
-    `<div style="display: flex flex-direction: column"><p style="font-size: 30px">Siz home qismidasiz</p><p style="font-size: 30px">Quyidagi pathlar mavjud:</p><p style="font-size: 30px">/gift <br>/contact <br>/about</p></h1>`,
-  );
+  res.render("harid");
 });
-
-app.get("/gift", (req, res) => {
-  res.end(`<h1 style="color: red">Siz sovg'alar bo'limidasiz</h1>`);
-});
-
-app.get("/about", (req, res) => {
-  res.end(`<h1 style="color: blue">Siz about bo'limidasiz</h1>`);
-});
+//    get - databasedan ma'lumotni olish / o'qish uchun ishlatiladi
 
 const server = http.createServer(app);
 let PORT = 3000;
