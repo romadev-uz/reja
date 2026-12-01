@@ -3,6 +3,16 @@ console.log("Web Serverni boshlash");
 const express = require("express");
 const app = express();
 const http = require("http");
+const fs = require("fs");
+
+let user;
+fs.readFile("database/user.json", "utf8", (err, data) => {
+  if (err) {
+    console.log("ERROR:", err);
+  } else {
+    user = JSON.parse(data);
+  }
+});
 
 // 1: Kirish code
 app.use(express.static(`public`));
@@ -19,12 +29,14 @@ app.post("/create-item", (req, res) => {
   console.log(req);
   res.json({ test: "success" });
 });
-//    post - ma'lumotni o'zi bilan olib kelib databasega yozadi
+
+app.get("/author", (req, res) => {
+  res.render("author", { user: user });
+});
 
 app.get("/", (req, res) => {
   res.render("harid");
 });
-//    get - databasedan ma'lumotni olish / o'qish uchun ishlatiladi
 
 const server = http.createServer(app);
 let PORT = 3000;
