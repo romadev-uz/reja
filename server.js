@@ -46,4 +46,4 @@ server.listen(PORT, () => {
 
 //    Frontend 2xil usulda quriladi
 //   1: Traditional - (BSSR): Backend Side Server Rendering
-//   2: Modern - (SPA): Single Page Application
+//   2: Modern - (SPA): Single

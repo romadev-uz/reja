@@ -3,6 +3,7 @@
   "profession": "Software AI Engineer",
   "age": "21",
   "residence": "Uzbekistan",
+  "freelance": "Available",
   "address": "Uzbekistan, Ferghana",
   "languages": ["Uzbek", "Russian", "English"],
   "skills": ["Html", "Css", "Js", "NodeJS", "Python", "RestAPI"],

@@ -1,1 +1,234 @@
-<div>HELLO WORLD YOU ARE IN AUTHORS</div>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile</title>
+    <link rel="stylesheet" href="/main.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous" />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="main-frame">
+        <div class="left-frame">
+          <div class="social-media">
+            <div class="social-media-up">
+              <img src="/images/profile.png" alt="" />
+              <h4><%=user.name%></h4>
+              <h5><%=user.profession%></h5>
+            </div>
+            <div class="social-media-down">
+              <a href="#" class="link_href">
+                <div class="icon">
+                  <img src="/icons/Youtube.svg" alt="" class="icon-1" />
+                </div>
+              </a>
+              <a href="#" class="link_href">
+                <div class="icon">
+                  <img src="/icons/facebook.svg" alt="" class="icon-1" />
+                </div>
+              </a>
+              <a href="#" class="link_href">
+                <div class="icon">
+                  <img src="/icons/instagram.svg" alt="" class="icon-1" />
+                </div>
+              </a>
+              <a href="#" class="link_href">
+                <div class="icon">
+                  <img src="/icons/twitter.svg" alt="" class="icon-1" />
+                </div>
+              </a>
+              <a href="#" class="link_href">
+                <div class="icon">
+                  <img src="/icons/dribbble.svg" alt="" class="icon-1 icon-2" />
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="brief-info">
+            <div class="brief-info-inside">
+              <h6 class="color-orange"><%=Object.keys(user)[2]%>:</h6>
+              <h6><%= user.age%></h6>
+            </div>
+            <div class="brief-info-inside">
+              <h6 class="color-orange"><%=Object.keys(user)[3]%>:</h6>
+              <h6><%= user.residence%></h6>
+            </div>
+            <div class="brief-info-inside">
+              <h6 class="color-orange"><%=Object.keys(user)[4]%>:</h6>
+              <h6 style="color: #5cd83e">Available</h6>
+            </div>
+            <div class="brief-info-inside">
+              <h6 class="color-orange"><%=Object.keys(user)[5]%>:</h6>
+              <h6><%= user.address%></h6>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="languages">
+            <h4>Languages</h4>
+            <div class="lang-info">
+              <div class="mt-2">
+                <div class="d-flex justify-content-between">
+                  <h6 class="color-grey"><%= user.languages[0]%></h6>
+                  <h6 class="color-grey">100%</h6>
+                </div>
+                <div class="percentage-line"><span class="p-100"></span></div>
+              </div>
+              <div class="mt-2">
+                <div class="d-flex justify-content-between">
+                  <h6 class="color-grey"><%= user.languages[2]%></h6>
+                  <h6 class="color-grey">70%</h6>
+                </div>
+                <div class="percentage-line"><span class="p-70"></span></div>
+              </div>
+              <div class="mt-2">
+                <div class="d-flex justify-content-between">
+                  <h6 class="color-grey"><%= user.languages[1]%></h6>
+                  <h6 class="color-grey">90%</h6>
+                </div>
+                <div class="percentage-line"><span class="p-90"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="skills">
+            <h4>Skills</h4>
+            <div class="skills-info">
+              <div class="mt-2">
+                <div class="d-flex justify-content-between">
+                  <h6 class="color-grey"><%= user.skills[0]%></h6>
+                  <h6 class="color-grey">100%</h6>
+                </div>
+                <div class="percentage-line"><span class="p-100"></span></div>
+              </div>
+              <div class="mt-2">
+                <div class="d-flex justify-content-between">
+                  <h6 class="color-grey"><%= user.skills[1]%></h6>
+                  <h6 class="color-grey">100%</h6>
+                </div>
+                <div class="percentage-line"><span class="p-100"></span></div>
+              </div>
+              <div class="mt-2">
+                <div class="d-flex justify-content-between">
+                  <h6 class="color-grey"><%= user.skills[2]%></h6>
+                  <h6 class="color-grey">90%</h6>
+                </div>
+                <div class="percentage-line"><span class="p-90"></span></div>
+              </div>
+              <div class="mt-2">
+                <div class="d-flex justify-content-between">
+                  <h6 class="color-grey"><%= user.skills[3]%></h6>
+                  <h6 class="color-grey">80%</h6>
+                </div>
+                <div class="percentage-line"><span class="p-80"></span></div>
+              </div>
+              <div class="mt-2">
+                <div class="d-flex justify-content-between">
+                  <h6 class="color-grey"><%= user.skills[4]%></h6>
+                  <h6 class="color-grey">40%</h6>
+                </div>
+                <div class="percentage-line"><span class="p-40"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="extra-skills">
+            <h4>Extra Skills</h4>
+            <ul>
+              <li class="color-grey"><%=user.extra_skills[0]%></li>
+              <li class="color-grey"><%=user.extra_skills[1]%></li>
+              <li class="color-grey"><%=user.extra_skills[2]%></li>
+              <li class="color-grey"><%=user.extra_skills[3]%></li>
+              <li class="color-grey"><%=user.extra_skills[4]%></li>
+            </ul>
+          </div>
+        </div>
+        <div class="middle-frame">
+          <div class="banner">
+            <div
+              class="banner-header d-flex justify-content-center align-items-center">
+              <div class="banner-aboutme d-flex flex-column align-items-start">
+                <h1 style="font-weight: bold">
+                  <span class="black"> <%= user.profession%></span><br />
+                  <span class="black">in <%= user.work_place%></span>
+                </h1>
+                <h5 class="color-grey mt-5 mb-5"><%= user.hero_text%></h5>
+                <button class="btn p-5 mt-7">
+                  HIRE ME
+                  <img src="/icons/arrow.png" alt="" />
+                </button>
+              </div>
+              <img src="/images/your-image-1.svg" alt="" class="banner-img" />
+            </div>
+          </div>
+          <div class="services-title">
+            <h1>My services</h1>
+            <p class="color-grey">
+              Amet minim mollit non deserunt ullamco est sit <br />aliqua dolor
+              do amet sint. Velit officia consequat duis enim velit mollit.
+              lorem ipsum
+            </p>
+          </div>
+          <div class="services-list">
+            <div class="box">
+              <img src="/icons/Group.png" alt="" />
+              <h3>Web Development</h3>
+              <h6 class="color-grey">Blog, E-commerce</h6>
+            </div>
+            <div class="box">
+              <img src="/icons/ui.png" alt="" />
+              <h3>UI/UX Desing</h3>
+              <h6 class="color-grey">Mobile App, Website Design</h6>
+            </div>
+            <div class="box">
+              <img src="/icons/Microphone.png" alt="" />
+              <h3>Sound Design</h3>
+              <h6 class="color-grey">Vocie Over, Beat making</h6>
+            </div>
+            <div class="box">
+              <img src="/icons/game-development.png" alt="" />
+              <h3>Game Design</h3>
+              <h6 class="color-grey">Character Design, Props & Objects</h6>
+            </div>
+            <div class="box">
+              <img src="/icons/Photographer.png" alt="" />
+              <h3>Photography</h3>
+              <h6 class="color-grey">Portrait, Product Photography</h6>
+            </div>
+            <div class="box">
+              <h3>Advertising</h3>
+              <h6 class="color-grey">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae
+                nulla diam in ac dictum a urna viverra morbi.
+              </h6>
+              <a href="#" class="btn-1">ORDER NOW ></a>
+            </div>
+          </div>
+        </div>
+        <div class="right-frame">
+          <a href="#" class="light-mode"
+            ><img src="/icons/Contrast.png" alt=""
+          /></a>
+          <div class="right-menu">
+            <a href="#"><img src="/icons/Home.png" alt="" /></a>
+            <a href="#"><img src="/icons/Service.png" alt="" /></a>
+            <a href="#"><img src="/icons/Cv.png" alt="" /></a>
+            <a href="#"><img src="/icons/Portfolio.png" alt="" /></a>
+            <a href="#"><img src="/icons/Blog.png" alt="" /></a>
+            <a href="#"><img src="/icons/Contract.png" alt="" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
