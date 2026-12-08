@@ -22,13 +22,8 @@ app.post("/create-item", (req, res) => {
   console.log(req.body);
   const new_reja = req.body.reja;
   db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
-    if (err) {
-      console.log(err);
-      res.end("something went wrong");
-    } else {
-      console.log(data);
-      res.end("successfully added");
-    }
+    console.log(data.ops);
+    res.json(data.ops[0]);
   });
 });
 
@@ -47,5 +42,5 @@ app.get("/", function (req, res) {
 });
 
 module.exports = app;
-//        MongoDB =>   Cluster > Database > Collection > Document
+//        MongoDB =>   Cluster > Database > Collection > Document > Dataset
 //        MySQL  =>    Cluster > Database > Table > Data
