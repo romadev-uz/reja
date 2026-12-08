@@ -1,23 +1,88 @@
 //     MIT TASKS
-console.log(`Welcome to MIT Tasks`);
+console.log(`Welcome to MIT Tasks\n`);
 
+const moment = require("moment");
+
+// Task C
+/* 
+Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin,
+hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul. 
+Har bir method ishga tushgan vaqt ham log qilinsin.
+
+MASALAN: 
+const shop = new Shop(4, 5, 2); 
+shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud! 
+shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq() return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
+*/
+
+const time = moment().format("h:mm");
+
+class Shop {
+  constructor(non = 0, lagmon = 0, cola = 0) {
+    this.non = non;
+    this.lagmon = lagmon;
+    this.cola = cola;
+  }
+
+  qoldiq() {
+    console.log(
+      `Hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon, ${this.cola}ta cola mavjud!\n***`,
+    );
+  }
+
+  sotish(product, amount) {
+    if (!product || !Number.isInteger(amount) || amount <= 0) {
+      console.log(`Mahsulot nomi va musbat son kiriting!`);
+    } else if (["non", "lagmon", "cola"].includes(product)) {
+      this[product] -= amount;
+      console.log(`${time}da ${amount}ta ${product} sotildi!\n***`);
+      this.qoldiq();
+      return;
+    } else {
+      console.log(`Bizda ${product.toUpperCase()} mavjud emas!\n***`);
+    }
+  }
+
+  qabul(product, amount) {
+    if (!product || !Number.isInteger(amount) || amount <= 0) {
+      console.log(`Mahsulot nomi va musbat son kiriting!`);
+    } else if (["non", "lagmon", "cola"].includes(product)) {
+      this[product] += amount;
+      console.log(`${time}da ${amount}ta ${product} qabul qilindi!\n***`);
+      this.qoldiq();
+      return;
+    } else {
+      console.log(`${product.toUpperCase()}ni qabul qila olmaymiz!\n***`);
+    }
+  }
+}
+
+const shop = new Shop(4, 5, 2);
+
+shop.qoldiq();
+shop.sotish("non", 3);
+shop.qabul("cola", 4);
+shop.sotish("max", 9);
+shop.qabul("banan", 7);
+
+///\\\///\\\///\\\
 // Task B
 // Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
 // MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
 
-function countDigits(str) {
-  let count = 0;
-  for (let i = 0; i < str.length; i++) {
-    if (str[i] >= 0 && str[i] <= 9) {
-      count++;
-    }
-  }
-  return count === 0
-    ? console.log("Afsuski raqam mavjud emas")
-    : console.log(count);
-}
+// function countDigits(str) {
+//   let count = 0;
+//   for (let i = 0; i < str.length; i++) {
+//     if (str[i] >= 0 && str[i] <= 9) {
+//       count++;
+//     }
+//   }
+//   return count === 0
+//     ? console.log("Afsuski raqam mavjud emas")
+//     : console.log(count);
+// }
 
-countDigits("ad2a54y79wet0sfgb9");
+// countDigits("ad2a54y79wet0sfgb9");
 
 ///\\\///\\\///\\\
 // TASK A
