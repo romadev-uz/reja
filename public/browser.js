@@ -48,6 +48,40 @@ document.addEventListener("click", (e) => {
 
   //  edit oper
   if (e.target.classList.contains("edit-me")) {
-    alert("siz editni bosdiz");
+    let userInput = prompt(
+      "O'zgartirish kiriting",
+      e.target.parentElement.parentElement.querySelector(".item-text")
+        .innerHTML,
+    );
+
+    if (userInput) {
+      axios
+        .post("/edit-item", {
+          _id: e.target.getAttribute("data-id"),
+          new_input: userInput,
+        })
+        .then((res) => {
+          console.log(res.data);
+          e.target.parentElement.parentElement.querySelector(
+            ".item-text",
+          ).innerHTML = userInput;
+        })
+        .catch((err) => {
+          console.log("ERROR: ", err);
+        });
+    }
   }
+});
+
+//   Delete all
+document.getElementById("clean-all").addEventListener("click", () => {
+  axios
+    .post("/delete-all", { delete_all: true })
+    .then((res) => {
+      alert(res.data.state);
+      document.location.reload();
+    })
+    .catch((err) => {
+      console.log("ERROR: ", err);
+    });
 });

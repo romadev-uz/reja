@@ -28,6 +28,7 @@ app.post("/create-item", (req, res) => {
   });
 });
 
+//  DELETE POST
 app.post("/delete-item", (req, res) => {
   const id = req.body.id;
   db.collection("plans").deleteOne(
@@ -38,16 +39,44 @@ app.post("/delete-item", (req, res) => {
   );
 });
 
+//  EDIT POST
+app.post("/edit-item", (req, res) => {
+  const data = req.body;
+  console.log(data);
+  db.collection("plans").findOneAndUpdate(
+    { _id: new mongodb.ObjectId(data.id) },
+    { $set: { reja: data.new_input } },
+    (err, data) => {
+      res.json({ state: "success" });
+    },
+  );
+  // res.end("done");
+});
+
+app.post("/delete-all", (req, res) => {
+  if (req.body.delete_all) {
+    db.collection("plans").deleteMany(() => {
+      res.json({ state: "hamma rejalar o'chirildi" });
+    });
+  }
+});
+
+//
+//
+//
+// STEP 1   =>  So'rov yuboradi '/'ga
 app.get("/", function (req, res) {
   console.log("user entered /");
-  db.collection("plans")
+  // STEP 2   =>  So'rovni qabul qiladi va terminalda "user entered /" chiqadi
+  db.collection("plans") // STEP 3  =>  Backend databazadan so'raydi
     .find()
     .toArray((err, data) => {
       if (err) {
         console.log(err);
         res.end("something went wrong");
       } else {
-        res.render("reja", { items: data });
+        // STEP 4  =>  Backendga natija keldi
+        res.render("reja", { items: data }); // STEP 5  =>  datani EJS faylga yuboradi
       }
     });
 });
@@ -55,3 +84,17 @@ app.get("/", function (req, res) {
 module.exports = app;
 //        MongoDB =>   Cluster > Database > Collection > Document > Dataset
 //        MySQL  =>    Cluster > Database > Table > Data
+
+//     TCP  =>  Transmission Control Protocol
+//     RDBMS  =>  Relational Data Base Managemant System
+
+//   SQL  =>  MySQL, PostgreSQL, MariaDB, Oracle
+//   NoSQL  => MongoDB, Firebase, Redis, ElasticSearch
+
+//  SQL < NoSql;  NoSQL === High Aviability && Fast Performance && High Scalability && Easy Replication && Big Data Capacity
+//  NoSQL Structures  =>  Key-Value || Wide Column || Document || Graph
+
+//  Key-Value database  =>  HYPERTABLE || Cassandra || APACHE HBASE || accunnulo || Amazon SimpleDB
+//  Wide-Column database  =>  Redis || Amazon DynamoDB || riak || AEROSPIKE
+//  Document database  =>  MongoDB || MarkLogic || Couchbase ||
+//  Graph database  =>  Neo4j || InfiniteGraph
