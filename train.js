@@ -16,18 +16,22 @@ MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;
 
 function checkContent(el1, el2) {
   let result;
-  if (el1 === "" || el2 === "" || el1.length !== el2.length) {
+  if (
+    !el1 ||
+    !el2 ||
+    el1.replaceAll(" ", "").length !== el2.replaceAll(" ", "").length
+  ) {
     console.log(`Iltimos ikkala so'zingiz uzunligi bir xil bo'lsin!`);
   } else {
-    const arr1 = el1.toLowerCase().trim().split("").sort().join();
-    const arr2 = el2.toLowerCase().trim().split("").sort().join();
+    const arr1 = el1.toLowerCase().replaceAll(" ", "").split("").sort().join();
+    const arr2 = el2.toLowerCase().replaceAll(" ", "").split("").sort().join();
     result = arr1 === arr2 ? console.log(true) : console.log(false);
   }
   return result;
 }
 
 checkContent("mitgroup", "gmtiprou");
-checkContent("hello", "elloh");
+checkContent("Hello", "el loh");
 
 ///\\\///\\\///\\\
 // Task C
