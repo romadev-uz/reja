@@ -1,8 +1,35 @@
 //     MIT TASKS
 console.log(`Welcome to MIT Tasks\n`);
 
+//  PACKAGES
 const moment = require("moment");
 
+//   TASKS
+// Task D
+/*
+Shunday function tuzing, u 2ta string parametr ega bolsin, 
+hamda agar har ikkala string bir hil harflardan iborat bolsa true 
+aks holda false qaytarsin
+
+MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;
+*/
+
+function checkContent(el1, el2) {
+  let result;
+  if (el1 === "" || el2 === "" || el1.length !== el2.length) {
+    console.log(`Iltimos ikkala so'zingiz uzunligi bir xil bo'lsin!`);
+  } else {
+    const arr1 = el1.toLowerCase().trim().split("").sort().join();
+    const arr2 = el2.toLowerCase().trim().split("").sort().join();
+    result = arr1 === arr2 ? console.log(true) : console.log(false);
+  }
+  return result;
+}
+
+checkContent("mitgroup", "gmtiprou");
+checkContent("hello", "elloh");
+
+///\\\///\\\///\\\
 // Task C
 /* 
 Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin,
@@ -15,55 +42,55 @@ shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud!
 shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq() return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
 */
 
-const time = moment().format("h:mm");
+// const time = moment().format("h:mm");
 
-class Shop {
-  constructor(non = 0, lagmon = 0, cola = 0) {
-    this.non = non;
-    this.lagmon = lagmon;
-    this.cola = cola;
-  }
+// class Shop {
+//   constructor(non = 0, lagmon = 0, cola = 0) {
+//     this.non = non;
+//     this.lagmon = lagmon;
+//     this.cola = cola;
+//   }
 
-  qoldiq() {
-    console.log(
-      `Hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon, ${this.cola}ta cola mavjud!\n***`,
-    );
-  }
+//   qoldiq() {
+//     console.log(
+//       `Hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon, ${this.cola}ta cola mavjud!\n***`,
+//     );
+//   }
 
-  sotish(product, amount) {
-    if (!product || !Number.isInteger(amount) || amount <= 0) {
-      console.log(`Mahsulot nomi va musbat son kiriting!`);
-    } else if (["non", "lagmon", "cola"].includes(product)) {
-      this[product] -= amount;
-      console.log(`${time}da ${amount}ta ${product} sotildi!\n***`);
-      this.qoldiq();
-      return;
-    } else {
-      console.log(`Bizda ${product.toUpperCase()} mavjud emas!\n***`);
-    }
-  }
+//   sotish(product, amount) {
+//     if (!product || !Number.isInteger(amount) || amount <= 0) {
+//       console.log(`Mahsulot nomi va musbat son kiriting!`);
+//     } else if (["non", "lagmon", "cola"].includes(product)) {
+//       this[product] -= amount;
+//       console.log(`${time}da ${amount}ta ${product} sotildi!\n***`);
+//       this.qoldiq();
+//       return;
+//     } else {
+//       console.log(`Bizda ${product.toUpperCase()} mavjud emas!\n***`);
+//     }
+//   }
 
-  qabul(product, amount) {
-    if (!product || !Number.isInteger(amount) || amount <= 0) {
-      console.log(`Mahsulot nomi va musbat son kiriting!`);
-    } else if (["non", "lagmon", "cola"].includes(product)) {
-      this[product] += amount;
-      console.log(`${time}da ${amount}ta ${product} qabul qilindi!\n***`);
-      this.qoldiq();
-      return;
-    } else {
-      console.log(`${product.toUpperCase()}ni qabul qila olmaymiz!\n***`);
-    }
-  }
-}
+//   qabul(product, amount) {
+//     if (!product || !Number.isInteger(amount) || amount <= 0) {
+//       console.log(`Mahsulot nomi va musbat son kiriting!`);
+//     } else if (["non", "lagmon", "cola"].includes(product)) {
+//       this[product] += amount;
+//       console.log(`${time}da ${amount}ta ${product} qabul qilindi!\n***`);
+//       this.qoldiq();
+//       return;
+//     } else {
+//       console.log(`${product.toUpperCase()}ni qabul qila olmaymiz!\n***`);
+//     }
+//   }
+// }
 
-const shop = new Shop(4, 5, 2);
+// const shop = new Shop(4, 5, 2);
 
-shop.qoldiq();
-shop.sotish("non", 3);
-shop.qabul("cola", 4);
-shop.sotish("max", 9);
-shop.qabul("banan", 7);
+// shop.qoldiq();
+// shop.sotish("non", 3);
+// shop.qabul("cola", 4);
+// shop.sotish("max", 9);
+// shop.qabul("banan", 7);
 
 ///\\\///\\\///\\\
 // Task B
