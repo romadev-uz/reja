@@ -57,7 +57,7 @@ document.addEventListener("click", (e) => {
     if (userInput) {
       axios
         .post("/edit-item", {
-          _id: e.target.getAttribute("data-id"),
+          id: e.target.getAttribute("data-id"),
           new_input: userInput,
         })
         .then((res) => {

@@ -50,7 +50,6 @@ app.post("/edit-item", (req, res) => {
       res.json({ state: "success" });
     },
   );
-  // res.end("done");
 });
 
 app.post("/delete-all", (req, res) => {
