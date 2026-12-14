@@ -1,0 +1,406 @@
+/* Ranglarni shu yerdan boshqarasan */
+:root {
+  color-scheme: dark;
+  --fon: #10131c;
+  --karta: #1b2030;
+  --chegara: #363e55;
+  --matn: #eff1fa;
+  --binafsha: #b7a5ff;
+  --yalpiz: #70decc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--matn);
+
+  /* Oxirgi gradient EJS dagi inline fon rangini ham qoplaydi */
+  background-image:
+    radial-gradient(ellipse at top left, #282340 0%, transparent 55%),
+    linear-gradient(145deg, var(--fon) 45%, #112027);
+}
+
+.container {
+  width: min(860px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 7vw, 5rem);
+}
+
+.display-4 {
+  margin: 0 0 1.75rem;
+  text-align: center;
+  font-size: clamp(1.7rem, 4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: 0.025em;
+}
+
+.display-4::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 4px;
+  margin: 0.9rem auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--binafsha), var(--yalpiz));
+}
+
+/* Yangi reja qo‘shish */
+.jumbotron {
+  padding: clamp(0.85rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--chegara);
+  border-radius: 18px;
+  background: var(--karta);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 18%);
+}
+
+#create-form > .d-flex {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+}
+
+#create-field {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid #515b77;
+  border-radius: 12px;
+  background: #101420;
+  color: var(--matn);
+  caret-color: var(--yalpiz);
+  font: inherit;
+}
+
+#create-field:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--yalpiz);
+  outline-offset: 3px;
+}
+
+/* Rejalar ro‘yxati */
+#item-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+#item-list .list-group-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--chegara);
+  border-inline-start: 3px solid var(--binafsha);
+  border-radius: 14px;
+  background: var(--karta);
+}
+
+.item-text {
+  min-width: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.list-group-item > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Har bir tugmaning o‘z rangi bor */
+/* Barcha tugmalar */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--tugma-chegara, transparent);
+  border-radius: 10px;
+  background: var(--tugma-fon);
+  color: var(--tugma-matn);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Yangi reja qo‘shish */
+.btn-primary {
+  --tugma-fon: #b7a5ff;
+  --tugma-matn: #201738;
+  --tolqin: #a18bee;
+  --nur: rgb(183 165 255 / 35%);
+}
+
+/* Rejani o‘zgartirish */
+.edit-me {
+  --tugma-fon: #302b48;
+  --tugma-matn: #ded4ff;
+  --tolqin: #58477e;
+  --nur: rgb(185 156 255 / 30%);
+}
+
+/* Bitta rejani yoki barcha rejalarni o‘chirish */
+.delete-me,
+#clean-all {
+  --tugma-fon: #38232e;
+  --tugma-matn: #ffb6c4;
+  --tolqin: #733449;
+  --nur: rgb(255 123 154 / 30%);
+}
+
+#clean-all {
+  --tugma-chegara: #754456;
+}
+
+.btn-sm {
+  padding-inline: 0.85rem;
+  font-size: 0.9rem;
+}
+
+/* Yangi reja pastdan chiqadi */
+@keyframes reja-kirish {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Yorug‘lik tugma ustidan bir marta o‘tadi */
+@keyframes tugma-yaltirash {
+  from {
+    transform: translateX(0) skewX(-22deg);
+  }
+
+  to {
+    transform: translateX(550%) skewX(-22deg);
+  }
+}
+
+/* Tugma animatsiyalari */
+@media (prefers-reduced-motion: no-preference) {
+  #item-list .list-group-item {
+    animation: reja-kirish 260ms ease-out;
+  }
+
+  .btn {
+    transition:
+      transform 120ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Ikki burchakdan yoyiladigan to‘lqin */
+  .btn::before {
+    inset: -1px;
+    background:
+      radial-gradient(ellipse, var(--tolqin) 69%, transparent 71%) left bottom /
+        0% 0% no-repeat,
+      radial-gradient(ellipse, var(--tolqin) 69%, transparent 71%) right
+        bottom / 0% 0% no-repeat;
+    transition: background-size 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* To‘lqin ustidagi yorug‘lik chizig‘i */
+  .btn::after {
+    inset: -30% auto -30% -45%;
+    width: 30%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 24%),
+      transparent
+    );
+    transform: skewX(-22deg);
+  }
+
+  /* Klaviaturada Tab bilan tanlanganda */
+  .btn:focus-visible::before {
+    background-size:
+      145% 280%,
+      120% 230%;
+  }
+
+  /* Telefon va kompyuterda bosilganda */
+  .btn:active {
+    transform: scale(0.96);
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 25%);
+  }
+
+  .btn:active::before {
+    background-size:
+      145% 280%,
+      120% 230%;
+    transition-duration: 100ms;
+  }
+}
+
+/* Sichqoncha tugma ustiga kelganda */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn:hover:not(:active) {
+    box-shadow:
+      0 0 0 1px var(--tolqin),
+      0 4px 18px var(--nur);
+  }
+
+  .btn:hover::before {
+    background-size:
+      145% 280%,
+      120% 230%;
+  }
+
+  .btn:hover::after {
+    animation: tugma-yaltirash 650ms ease-out 80ms both;
+  }
+}
+
+/* Qurilmada animatsiyalar kamaytirilgan bo‘lsa */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .btn:focus-visible {
+    background: var(--tolqin);
+  }
+}
+
+/* Telefonda tugmalar reja matni ostiga tushadi */
+@media (max-width: 600px) {
+  #create-form > .d-flex,
+  #item-list .list-group-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .list-group-item > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #clean-all {
+    width: 100%;
+  }
+}
+
+/* Juda tor ekranda har bir tugma alohida qatorda turadi */
+@media (max-width: 340px) {
+  .list-group-item > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 
+#
+#
+#
+*/
+
+.reja-toast {
+  position: fixed;
+  z-index: 1000;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.85rem 1.25rem;
+  overflow: hidden;
+
+  border: 1px solid #37796c;
+  border-radius: 14px;
+  background: #152e2b;
+  color: #e0fff5;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 30%);
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.reja-toast.is-visible {
+  opacity: 1;
+}
+
+/* Yashil doira ichidagi belgi */
+.reja-toast::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: #70debc;
+  color: #102921;
+  font-weight: 800;
+}
+
+@keyframes reja-toast-vaqt {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reja-toast {
+    transform: translate(-50%, 12px);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .reja-toast.is-visible {
+    transform: translate(-50%, 0);
+  }
+
+  .reja-toast.is-visible::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: #70debc;
+    transform-origin: left;
+    animation: reja-toast-vaqt 2s linear forwards;
+  }
+}
+
+.reja-toast.is-delete {
+  background: #38232e;
+  border-color: #89495d;
+  color: #ffe1e8;
+}
+
+.reja-toast.is-delete::before {
+  background: #ff9eb4;
+  color: #401522;
+}
+
+.reja-toast.is-delete::after {
+  background: #ff9eb4;
+}
