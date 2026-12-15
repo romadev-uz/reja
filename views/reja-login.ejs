@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Reja — Akkaunt</title>
+
+  <link rel="stylesheet" href="/reja-login.css">
+</head>
+<body>
+  <% const register = mode === "register"; %>
+
+  <main class="auth">
+    <section class="card">
+      <div class="mark" aria-hidden="true">R</div>
+
+      <h1>Reja</h1>
+
+      <p class="muted">
+        Kichik qadamlar. Katta maqsadlar.
+      </p>
+
+      <h2>
+        <%= register ? "Akkaunt yarating" : "Xush kelibsiz" %>
+      </h2>
+
+      <% if (error) { %>
+        <p class="error" role="alert">
+          <%= error %>
+        </p>
+      <% } %>
+
+      <% if (message) { %>
+        <p class="success" role="status">
+          <%= message %>
+        </p>
+      <% } %>
+
+      <form
+        action="<%= register ? '/login/register' : '/login' %>"
+        method="post"
+      >
+        <label for="username">
+          Foydalanuvchi nomi
+        </label>
+
+        <input
+          id="username"
+          name="username"
+          required
+          minlength="3"
+          maxlength="30"
+          pattern="[A-Za-z0-9_]{3,30}"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="username"
+        >
+
+        <label for="password">
+          Reja akkaunti paroli
+        </label>
+
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          minlength="12"
+          maxlength="128"
+          placeholder="Kamida 12 belgi"
+          autocomplete="<%= register ? 'new-password' : 'current-password' %>"
+        >
+
+        <button type="submit">
+          <%= register ? "Ro‘yxatdan o‘tish" : "Kirish" %>
+        </button>
+      </form>
+    </section>
+
+    <div class="switch">
+      <%= register ? "Akkauntingiz bormi?" : "Akkauntingiz yo‘qmi?" %>
+
+      <a href="<%= register ? '/login' : '/login/register' %>">
+        <%= register ? "Kirish" : "Ro‘yxatdan o‘tish" %>
+      </a>
+    </div>
+
+    <footer>
+      REJA · Har kuni bir qadam oldinga
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,522 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: #fafafa;
+  color: #172238;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+
+.auth {
+  width: min(100%, 390px);
+}
+
+.card,
+.switch {
+  background: white;
+  border: 1px solid #dfe4ec;
+  border-radius: 14px;
+}
+
+.card {
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 12px 36px #17223808;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #eaf3ff;
+  color: #1765d1;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+h1 {
+  margin: 12px 0 6px;
+  font-size: 38px;
+  letter-spacing: -2px;
+}
+
+h2 {
+  margin: 24px 0 20px;
+  font-size: 19px;
+}
+
+.muted,
+footer {
+  color: #647084;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+form {
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: 3px solid #dbeafe;
+  border-color: #1765d1;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 23px;
+  border: 0;
+  border-radius: 8px;
+  background: #1765d1;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+
+button:hover {
+  background: #1053b2;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.switch {
+  margin-top: 14px;
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+a {
+  color: #1765d1;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.error,
+.success {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.error {
+  color: #a52020;
+  background: #fff0f0;
+}
+
+.success {
+  color: #14623e;
+  background: #eaf8f0;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+
+/* ===== DARK THEME VA ANIMATSIYALAR ===== */
+
+:root {
+  color-scheme: dark;
+
+  --login-bg: #080c17;
+  --login-card: rgba(16, 23, 40, 0.9);
+  --login-text: #edf3ff;
+  --login-muted: #99a8c3;
+  --login-blue: #6aa9ff;
+  --login-border: rgba(151, 180, 230, 0.16);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(ellipse at top, rgba(55, 83, 155, 0.14), transparent 60%),
+    var(--login-bg);
+
+  color: var(--login-text);
+}
+
+/* Orqa fondagi sekin harakatlanuvchi yorug‘liklar */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+
+  width: clamp(240px, 45vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  filter: blur(75px);
+  opacity: 0.2;
+}
+
+body::before {
+  top: -160px;
+  left: -130px;
+  background: #397bff;
+  animation: login-orb-one 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  right: -150px;
+  bottom: -180px;
+  background: #8758ed;
+  animation: login-orb-two 22s ease-in-out infinite alternate;
+}
+
+/* Sahifaning paydo bo‘lishi */
+
+.auth {
+  position: relative;
+  z-index: 1;
+
+  animation: login-appear 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card,
+.switch {
+  background: var(--login-card);
+  border: 1px solid var(--login-border);
+
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 22px 65px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.card {
+  border-radius: 22px;
+
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.card:hover {
+  border-color: rgba(106, 169, 255, 0.3);
+
+  box-shadow:
+    0 25px 75px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(60, 120, 255, 0.055);
+}
+
+.switch {
+  border-radius: 14px;
+  color: #bac7dd;
+}
+
+/* Reja belgisi */
+
+.mark {
+  color: #dceaff;
+
+  background: linear-gradient(
+    135deg,
+    rgba(68, 133, 255, 0.3),
+    rgba(131, 88, 237, 0.25)
+  );
+
+  border: 1px solid rgba(137, 179, 255, 0.25);
+
+  box-shadow:
+    0 8px 25px rgba(41, 100, 220, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  animation: login-logo-float 5s ease-in-out infinite;
+}
+
+h1,
+h2 {
+  color: var(--login-text);
+}
+
+.muted,
+footer {
+  color: var(--login-muted);
+}
+
+label {
+  color: #c3d0e6;
+}
+
+/* Inputlar */
+
+input {
+  color: #f1f5ff;
+  caret-color: #8bbcff;
+
+  background: rgba(5, 10, 22, 0.6);
+  border: 1px solid rgba(151, 180, 230, 0.18);
+
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+input::placeholder {
+  color: #74839e;
+}
+
+input:hover {
+  border-color: rgba(151, 180, 230, 0.35);
+}
+
+input:focus {
+  outline: none;
+
+  background: rgba(10, 19, 38, 0.95);
+  border-color: #6aa9ff;
+
+  box-shadow:
+    0 0 0 3px rgba(106, 169, 255, 0.13),
+    0 0 22px rgba(69, 133, 255, 0.09);
+}
+
+/* Brauzer saqlangan loginni to‘ldirganda ham dark qoladi */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f1f5ff;
+  caret-color: #8bbcff;
+  -webkit-box-shadow: 0 0 0 1000px #101a2b inset;
+}
+
+/* Tugma va yaltirash effekti */
+
+button {
+  position: relative;
+  overflow: hidden;
+
+  color: white;
+
+  background: linear-gradient(115deg, #2468d7, #6054d7);
+
+  border: 1px solid rgba(164, 193, 255, 0.22);
+
+  box-shadow:
+    0 8px 22px rgba(36, 104, 215, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+
+  top: -30%;
+  left: -65%;
+  width: 45%;
+  height: 160%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  transition: transform 650ms ease;
+}
+
+button:hover {
+  background: linear-gradient(115deg, #2468d7, #6054d7);
+
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+
+  box-shadow:
+    0 12px 30px rgba(36, 104, 215, 0.3),
+    0 0 22px rgba(96, 84, 215, 0.12);
+}
+
+button:hover::after {
+  transform: translateX(400%) skewX(-20deg);
+}
+
+button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #9dc6ff;
+  outline-offset: 4px;
+}
+
+/* Linklar */
+
+a {
+  color: #88b9ff;
+
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+
+a:hover {
+  color: #bed8ff;
+  text-shadow: 0 0 15px rgba(106, 169, 255, 0.35);
+}
+
+/* Xatolik va muvaffaqiyat xabarlari */
+
+.error {
+  color: #ffb8c2;
+  background: rgba(190, 51, 79, 0.14);
+  border: 1px solid rgba(255, 120, 147, 0.22);
+  animation: login-message-in 250ms ease-out both;
+}
+
+.success {
+  color: #9ce8c2;
+  background: rgba(34, 151, 102, 0.13);
+  border: 1px solid rgba(103, 218, 165, 0.2);
+  animation: login-message-in 250ms ease-out both;
+}
+
+/* Animatsiyalar */
+
+@keyframes login-appear {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes login-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes login-orb-one {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(80px, 100px);
+  }
+}
+
+@keyframes login-orb-two {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(-90px, -70px);
+  }
+}
+
+@keyframes login-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animatsiyani kamaytirish sozlamasini hurmat qilamiz */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .auth,
+  .auth *,
+  .auth *::before,
+  .auth *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

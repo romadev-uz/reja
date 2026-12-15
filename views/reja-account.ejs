@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Reja — Mening akkauntim</title>
+
+    <link rel="stylesheet" href="/reja-login.css" />
+  </head>
+  <body>
+    <main class="auth card">
+      <div class="mark" aria-hidden="true">R</div>
+
+      <h1>Reja</h1>
+
+      <h2>Salom, <%= username %>!</h2>
+
+      <p class="muted">Akkauntingizga muvaffaqiyatli kirdingiz.</p>
+
+      <a href="/"> Rejalar sahifasini ochish </a>
+
+      <form action="/login/logout" method="post">
+        <button type="submit">Akkauntdan chiqish</button>
+      </form>
+    </main>
+  </body>
+</html>

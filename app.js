@@ -16,6 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 //  3: Views code
 app.set("views", "views");
 app.set("view engine", "ejs");
+app.use("/login", require("./login.routes"));
 
 //  4: Routing code
 app.post("/create-item", (req, res) => {
